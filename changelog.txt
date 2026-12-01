@@ -1,3 +1,9 @@
+v2.7.2 - Special Titles & Friends List Fix - December 1, 2026
+----------------------------------------
++ Brought back special in-game titles for supporters and staff (Developer, Discord Admin, QA Tester, Senior/Tier 2/Tier 1 Support, VIP/Elite/Supporter). Everyone sees verified special titles automatically from a signed roster without signing in; role holders can optionally link Discord on the Donate page (Sync Discord role) to display their title.
+* Fixed friends appearing offline in Rocket League while Name Spoofing or Fake Friends is active.
+* Replaced the installer with the native C++ RocketSwap Setup with stadium artwork and release signature verification.
+
 v2.7.1 - Game Keys & Update Fix - December 1, 2026
 ----------------------------------------
 * RocketSwap now downloads the Rocket League package keys it needs from data.rocketswap.dev instead of shipping them in the download. The keys are signed with the RocketSwap release key, and RocketSwap refuses any keys that aren't, or that are older than the ones it already has.
