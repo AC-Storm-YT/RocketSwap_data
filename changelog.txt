@@ -1,0 +1,521 @@
+v2.7.1 - Game Keys & Update Fix - December 1, 2026
+----------------------------------------
+* RocketSwap now downloads the Rocket League package keys it needs from data.rocketswap.dev instead of shipping them in the download. The keys are signed with the RocketSwap release key, and RocketSwap refuses any keys that aren't, or that are older than the ones it already has.
+* New keys after a Rocket League update now reach you automatically: RocketSwap checks when it starts and before each launch, and keeps working offline with the keys it already has.
+* Release downloads no longer include the keys.
++ Settings > Feature checks shows a new Game keys row, and Custom Textures tells you when the keys haven't been downloaded yet instead of failing with a helper error.
+
+v2.7.0 - Live Lobby & New Look - November 30, 2026
+----------------------------------------
++ New look: a refreshed sidebar, a dashboard with Quick access, Settings in tabs, refreshed buttons, cards and icons, a new logo and a snowy animated background. Your accent color and background choice are now saved.
++ Live lobby customization: wheel camber, arena colors, the lobby background, headlights and wheel trim now change in the lobby while Rocket League is open.
+* Wheel camber is more customizable: -60 to 60 degrees, a separate rear camber, linked axles, and wheel size, width, offset and toe.
++ The lobby changer now includes every map.
++ Match Map: always play your matches on the arena you choose.
++ Boost colors and car trim colors, both with a rainbow mode.
++ Reset indicator colors, an option to remove demolition smoke, invite anyone by Epic ID, Auto GG, and live name changes in the lobby.
+* Fixed custom quick chats not typing in game. They now use the real keys of your keyboard layout, and work while you hold Shift for Powerslide or Air Roll.
+* Name Spoofing and Fake Friends now use RocketSwap's own local proxy instead of a third-party component, with the same results.
+* Closing the game and the cleanup after it now run in the background, and opening RocketSwap while it's still closing now waits for it instead of doing nothing.
+* RocketSwap redraws less while it isn't the focused window.
+
+v2.6.7 - Launch Check - November 15, 2026
+----------------------------------------
+* [RS-L05] RocketSwap now checks that Rocket League actually starts after it hands the launch to Epic, Steam or Heroic. If the game has not started after 90 seconds, it tells you to start Rocket League from the launcher itself to see why, since the launcher can silently need you to sign in, install, update or verify the game. Before, the launch looked successful and nothing happened.
+* Error reports for this case include the launcher and how long RocketSwap waited.
+* Fixed RocketSwap telling you to verify game files (RS-P06) when the real problem was that Windows or a security app blocked one of RocketSwap's helpers from starting. It now gives the matching message, such as RS-H07 for Smart App Control or RS-H08 for access denied, and error reports include the Windows error code.
+* [RS-H01] When another tool's hosts file entry redirects the game's connection, RocketSwap now says so before it tries to look up the address. Before, this showed a misleading "check your VPN or DNS" message.
+* [RS-H01] When the game service address points back to your own PC, usually because of DNS filtering, an ad blocker or another game tool, RocketSwap now says that instead of saying the address could not be found.
+* Error reports for unavailable player ratings now include the HTTP status, so a block can be told apart from a rate limit.
+
+v2.6.6 - Game Update Launch Fixes - November 13, 2026
+----------------------------------------
+* [RS-P05] Fixed launches failing with a generic RS-E01 error and "Restore other changes to these game files before enabling underglow", even for players who only use wheel camber. This happened when the game's TAGame.upk was a version RocketSwap does not recognize, usually because another tool changed it or the file is damaged. Underglow and wheel camber are now skipped for that launch with a warning to verify game files in your launcher, and everything else still launches. No game files are changed.
+* If the garage menu file is a version RocketSwap does not support, only underglow is skipped and wheel camber still works.
+* Fixed the warning for cars skipped by wheel camber showing the Profile Pictures and Instant Suite message instead of its own. Underglow and wheel camber warnings now use their own code, RS-P05.
+* Error reports for skipped underglow and wheel camber files now include each file and its fingerprint, so a changed file can be told apart from a new game version.
+* [RS-H11] When item and title swaps fail because their local connection was rejected, RocketSwap now says why instead of the generic RS-H01 message: another program such as antivirus HTTPS scanning, RocketSwap's local certificate being removed while the game was running, or Rocket League itself. Each case says what to do.
+* Error reports for this case now include which kind of program made the connection (Rocket League, RocketSwap or another program, never its name), whether the local certificate was still trusted, its age and the Windows error code.
+* [RS-R02] Fixed launches being blocked with "A game file changed outside this session" after the November 6 Rocket League update replaced the menu file while profile picture recovery was still pending and RocketSwap's menu changes were on. The updated file is a verified original, so recovery now finishes without writing anything.
+* Fixed launches failing with a generic RS-E01 error ("Safe redirect blocked") after a Rocket League update replaced TAGame.upk under old item or title swaps, even with no features turned on. Verifying game files could not fix this. RocketSwap now adopts the verified updated file and clears the old swaps (equipped swaps are applied again), and no longer puts the pre-update file back during cleanup.
+* [RS-R05] If TAGame.upk was changed by another program instead, item swaps now say so with their own message, and reports include the file fingerprints.
+* Fixed items and titles failing on slower or ARM-based PCs because RocketSwap's local connection check gave up after 8 seconds. It now waits up to 30 seconds, and a timeout says so instead of asking you to check the date and time.
+* Error reports no longer hide the name of the recovery session (for example NativeAvatar) as if it were a credential.
+* [RS-P06] Fixed launches failing with a generic RS-E01 error when local scoreboard titles could not be prepared, for example because TAGame.upk could not be read. Titles are now skipped for that launch with a warning, everything else still launches, and reports include the file's fingerprint.
+* [RS-S08] Fixed launches failing with "No Rocket League save was found" when you had saved spawned items but no save exists yet, such as after your Documents folder moved or was reset. The game now launches and creates its save, and your items are added on the next launch.
+
+v2.6.5 - Moved Game Recovery & Wheel Camber Fix - November 11, 2026
+----------------------------------------
+* [RS-F01] Fixed launches failing every time with "A required file is missing" after Rocket League was moved, reinstalled or partly removed while underglow, profile picture, ping or inventory changes were still waiting to be undone. RocketSwap now checks the game folder you use now: it restores its own changed files there, and if a file no longer exists anywhere there is nothing left to undo, so that part of the recovery is cleared and launch continues. Backups are always kept.
+* If the game folder from the earlier session is on a drive that is not connected, recovery waits and tells you to reconnect the drive instead of clearing anything.
+* Files changed by something other than RocketSwap are still never overwritten.
+* Fixed underglow, wheel camber and headlights failing to prepare at launch when wheel camber was set to all cars. The November 6 Rocket League update changed one car's game files (body_berry_SF.upk), and RocketSwap refused to continue with a misleading "Restore other changes" error. That car is now supported for wheel camber again.
+* If a future game update changes a car's files before RocketSwap supports the new version, wheel camber now skips just that car and shows an RS-P04 warning naming it. Other cars, underglow and headlights keep working, and no files are changed for the skipped car.
+
+v2.6.4 - In-App Update Fix - November 11, 2026
+----------------------------------------
+* Fixed in-app updates stopping with "RocketSwap update paused" even when nothing else was open. After RocketSwap closed, its title cleanup helper always waited 20 seconds to make sure Rocket League was closed, and the updater gave up after exactly 20 seconds. The helper now finishes within seconds when Rocket League did not run.
+* The updater now waits up to a minute for RocketSwap's own cleanup to finish before asking you anything, and describes it as RocketSwap finishing up instead of a program you need to close.
+* Error reports for profile pictures, underglow, ping, inventory and custom cars now include what actually failed: the step, the error type and code, and the name of a missing file (never its folder). Previously part of the report filter mistook RocketSwap's own details for private data and removed them, so some reports only said a file was missing.
+* Updating from v2.6.2 or older: those versions use their own older updater, so the in-app update cannot finish. Close RocketSwap, wait 30 seconds, download rocketswap.zip from this release and extract it into your RocketSwap folder, replacing all files. Updating from v2.6.3: if "RocketSwap can't update yet" appears, wait a few seconds and select Retry. In-app updates work normally from v2.6.4.
+
+v2.6.3 - Steam Launch, Repair Safety & Smarter Error Reports - November 11, 2026
+----------------------------------------
+* Fixed profile pictures, underglow and other native appearance features failing to prepare on Steam installations without Epic Games. The cosmetics helper no longer looks for an Epic installation when it starts and uses the game folder selected in RocketSwap.
+* [RS-R02] Fixed recovery blocking launch when the game launcher had already replaced a changed package with a verified stock revision. RocketSwap checks every file in the recovery record first, restores the files it changed, retires records for verified stock files, and keeps recovery for unknown files. Reports name the package, its hash and the recorded session.
+* [RS-P04] Profile Pictures and Instant Suite now show a specific message when the installed game packages are a version they do not support yet, instead of a generic error. No game files are changed; reports include the package name and hash.
+* [RS-I02] Item delivery failures now say whether the item was added or saved for the next launch, and reports include the failing step, the item runtime's own error and the Windows error code when its settings file cannot be saved, instead of a generic message.
+* [RS-S07] RocketSwap detects a save helper left over from a different release, such as after an incomplete update, and refuses save changes with it so your saves are not modified by a mismatched helper. Recovery still runs. Settings diagnostics flag the mismatch, and save reports show the installed and expected helper fingerprints.
+* Settings > Repair and Fix items and titles now check that the recovery files belong to this RocketSwap version before replacing anything, including repairs resumed after a restart. Recovery files from another version are refused with no files changed, and RocketSwap asks you to reinstall the complete update instead of rolling helpers back.
+* Native appearance failures for profile pictures, underglow, ping and inventory now always report their recovery stage and the installed helper fingerprint.
+* Improved Send error reports. Each report carries its own report ID, app-session and launch IDs, the error code and structured details from the technical cause. Reports also describe the situation when the error happened: selected launcher, game version, enabled features, pending recoveries, earlier errors from the same session, and a check of installed helpers against the recovery files.
+* Because reports now include this context, error reporting is turned off once after updating. Settings explains why; review what is sent and turn it back on to keep reporting.
+* Updated the Privacy Policy (version 2026-11-09.6) to describe the new error report details, the random report and session IDs, daily problem counts and the on-device retry queue. Error reporting remains optional and off until you turn it on.
+* Reports that could not be delivered are saved and retried on later starts, up to three attempts within 72 hours and only for the same Discord account. Turning reporting off deletes them. Delayed or interrupted deliveries no longer use up an attempt or create duplicate reports.
+* Staff reports now lead with the likely cause and a suggested next step, mark mixed installations, and show how many reports of the same problem arrived that day. Delivery is confirmed with Discord before a report counts as sent.
+* Fixed possible RocketSwap crashes or launch failures when the UI read the game status or checked for JoyToKey while launch preparation was updating them in the background.
+* Turning off Send error reports now also stops a report that was still being prepared or signed, so it is not uploaded.
+* Fixed launch preparation mixing two installations when the launcher was switched, automatic launcher detection picked another launcher, or the Rocket League folder was changed mid-launch. The launcher, game folder and save profile now stay fixed until preparation finishes.
+* Fixed exported preset codes showing the default Glossy finish instead of the car's equipped paint finish when the save still held an outdated paint record.
+* Updating while Rocket League is running is now refused before the download, with a message to close the game first. RocketSwap's cleanup helpers stay open until the game closes, and the update needs to replace them.
+* The updater now checks that every file it will replace is free, not only the save helper, and names the program or file that is in the way. You can Retry or Cancel; cancelling keeps your current version and reopens RocketSwap.
+* If the updater fails, cannot start, or RocketSwap takes too long to close, a message now explains what happened and RocketSwap reopens, instead of closing silently. After a failed update it points to Settings > Repair.
+* Fixed special titles not showing in-game on some PCs. Their local in-game connection used a port that Windows can reserve for Hyper-V, WSL or Docker, often after a restart, and it failed silently. It now uses a port outside that range, and if the connection still cannot start, Settings > Special Titles and a notification explain why. The same message now appears when special titles are unavailable for the installed Rocket League version, instead of titles silently not showing. Title updates are also no longer lost when the game is reading the title list at the moment it changes.
+* Rebuilt all bundled helpers from source, and the repair archive now records which RocketSwap version it belongs to so Settings > Repair restores only matching files.
+
+v2.6.2 - Save Recovery, Helper Repair & Error Reporting - November 7, 2026
+----------------------------------------
+* [RS-S05] Fixed cleanup getting stuck when a previously managed save folder was moved or removed. RocketSwap cleans reachable saves and keeps recovery records and backups for the missing saves. Recovery stays pending when the location cannot be verified.
+* [RS-S06] Added specific guidance when save candidates belong to a different launcher. Reports show the selected launcher and which save types were found. RocketSwap keeps save preparation scoped to the selected launcher.
+* [RS-H01] Items and titles startup retries temporary Windows hosts file locks, rereading the file to preserve unrelated entries. Persistent failures report the exact operation, Windows error code, and retry count.
+* [RS-F04] Repair retries short Windows file locks and resumes blocked replacements on restart. Reports identify the affected helper and Windows error code.
+* The save watchdog runs from a verified copy outside the install folder so it can continue recovery while the installed SaveDataBridge is replaced. The updater waits for running helpers from its own installation before replacing files.
+* [RS-R02] Fixed stale inventory recovery blocking launch when the game launcher has already replaced ProjectX.upk with a verified stock revision. RocketSwap clears the old record without rewriting the stock file and keeps recovery for unknown files.
+* Intro branding cleanup skips a WebCache entry when Windows confirms it is missing. Changed or locked files and invalid backups remain protected.
+* Improved Send error reports. Reports distinguish a running Rocket League process from a failed Windows process check and include the failed save operation and available OS error codes. Evidence is labeled Observed, Inferred, or Unknown.
+* Save reports keep the primary cause first, summarize skipped saves without filenames, and include the installed SaveDataBridge fingerprint. Inventory package rejections report the observed ProjectX.upk hash and installed helper fingerprint.
+* Rebuilt the bundled save, title, inventory, and swap helpers and verified the repair archive so Settings > Repair restores the updated files.
+
+v2.6.1 - Game Update Compatibility & Recovery Fixes - November 6, 2026
+----------------------------------------
+* [RS-H05] Added compatibility with the verified Rocket League Update60.1 packages for item preparation and menu appearance. The updated menu retains preset support, and preparation/recovery recognizes the new inventory, menu, startup, ping and underglow packages while preserving their exact original files.
+* Refreshed the game dumps: 2 new package keys and 2 title entries, plus corrected names or rarity for 7 existing items. No new item IDs were added; previous keys, legacy titles, item icons, unlock methods and paintability settings are retained.
+* [RS-S02] Fixed supported game saves containing accented names or Unicode text being rejected during verification. Save text is read and written using the game's string format, while existing save validation and backup protections remain enforced.
+* [RS-S05] Fixed session cleanup being blocked by a missing historical save file when its save folder is still accessible. Other saves can be cleaned normally; recovery records and backups are retained so a returning cloud or rotating save remains recoverable.
+* [RS-H01] Improved items and titles startup reliability. lingering local connections are closed during shutdown, the required local port is reserved before preparation, and port failures distinguish a detected listening service from Windows restrictions. Startup now shows specific recovery advice instead of always asking users to restart.
+* Refreshed the bundled save and title helpers and their verified repair archive so Settings > Repair restores the corrected files.
+
+v2.6.0 - Wheel Camber, Instant Suite & Special Titles Update - Nov 2, 2026
+----------------------------------------
+* Improved custom-car rendering by reapplying the model pack's authored materials after stock paint updates. Packs with HideWheels can hide the original visual wheels and clear their mesh resources; changes remain scoped to a successfully loaded local custom model, preserving vehicle handling and other players' cars.
+* Added verified appearance-preparation caching for headlights and cosmetic credits. Repeat launches can reuse prepared edits when the game packages, keys and saved settings still match; changed or corrupt cached data is rebuilt.
+* Added coordinated preparation and recovery for Custom Cars, Wheel Trim, Headlights and cosmetic credits. Original files are verified and restored after game exit, and interrupted-launch recovery restores the new visual layers before preparing another session.
++ Added Custom Cars: import compatible ZIP model packs, choose a saved model, and apply it locally to Octane when launching through RocketSwap. Octane handling is preserved; disable Octane wheel camber before using a custom model.
++ Added Wheel Trim with a custom color picker or animated rainbow mode, adjustable animation speed, and saved settings for the local car. Changes apply on the next launch through RocketSwap.
++ Added Headlights with a custom headlight color picker and saved enable setting. The effect applies to the local car on the next RocketSwap launch; color support depends on the car body.
+* Updated the app fonts: Arial for interface text and Segoe UI for page headings and large values. Fallback fonts keep login and the interface readable when the preferred Windows fonts are unavailable.
++ Added Item Swapping > Credits with a local cosmetic credit amount and Spawn credits / Delete credits controls. The saved amount applies on the next RocketSwap launch and changes the display only; cosmetic credits cannot be spent.
+* Fixed Car Colors palette persistence: removing a custom row now saves immediately and updates other palette views. Restore default saves an explicit default selection so old live palette rows do not return; failed writes retain the previous saved choice and restore the editor selection.
+* Fixed Epic installations showing "Launcher not found" when Rocket League is registered in newer .egi / InstallHelper records without the old .item manifest folder. LauncherInstalled.dat and a valid manually saved game folder are also supported, while existing Epic and Steam detection remains available.
+* Corrected the Discord active-user counter to count unique authenticated app activity and exclude browser-only logins. The 30-minute activity window is retained; existing app traffic is reused with a low-frequency idle fallback, and scheduled message refreshes expire stale counts even when no apps are reporting.
+* Refined the dark theme, accent-button text contrast and selected-item highlights. Sliders now use a clearer vertical grip and wider value fields; the title bar has a cleaner layout.
++ Refreshed the item, package-key and game-title catalogs : 94 additional products, 6 additional selectable titles, updated item metadata and paintability, and 23 additional valid package keys. Retained existing keys and legacy titles, synchronized all helper catalogs/key files, and added 48 locally recovered item icons.
++ Added Wheel Camber in Miscellaneous: adjustable 0-45 degree inward wheel tilt, saved enable/angle settings, a searchable car selector, and selected-car or all-supported-car preparation. The effect applies to the local car; restart through RocketSwap after changing it. Verified per-car caches reduce repeat preparation and avoid rebuilding camber when underglow settings change.
++ Added Instant Suite for post-match automation: automatically queue the previous mode, stay on results, enter Freeplay using the last arena, or return to the main menu, with a configurable 0-30 second delay. Casual and private matches can be included separately; private matches do not auto-queue.
++ Expanded shared scoreboard titles with RS DISCORD ADMIN, RS QA TESTER, RS SENIOR SUPPORT, RS TIER 2 SUPPORT, RS TIER 1 SUPPORT, RS VIP SUPPORTER, RS ELITE SUPPORTER, and RS SUPPORTER, alongside RS DEVELOPER. Other players need an updated RocketSwap viewer to see the new titles.
++ Added Settings > Special Titles below Backgrounds. The tab appears only for eligible Discord roles, offers only titles owned by the signed-in account, and allows exactly one active title or Off. The selected title replaces the equipped scoreboard title; disabling it or allowing its presence to expire restores the original appearance.
+* Preserved the original RS DEVELOPER pink text/glow and the Admin colors. Other special titles use their Discord role's primary color with a matching glow approximately 30% darker. Role checks and title delivery reuse the existing shared connection instead of adding per-role polling.
++ Added local import of BakkesPlugins/BakkesMod v2, v3 and v4 community car codes, plus a Browse cars shortcut. Existing RocketSwap RS1 and RS2 codes remain supported.
+* Preset codes now save into Rocket League's real Garage preset list. Create a new slot or explicitly confirm replacement of a named existing slot, without changing the active in-game preset. Export reads the selected saved slot without requiring Customize Car to be open.
+* Refreshed Preset codes with a compact Import/Export toolbar, searchable saved designs, thumbnails and focused Preview, Copy code and Save to game actions, including Blue/Orange team previews and improved narrow-window layouts.
+* Fixed imported preset team colors and paint-finish serialization, including white/custom colors. Matching palette colors are reused, and unavailable new colors are rejected before saving instead of producing invalid color IDs.
+* Fixed community codes with omitted optional items retaining an old decal or accessory. Empty optional slots are cleared, and replacing a Garage slot removes only that slot's stale replay choices so an old local decal does not return on the next launch.
+* Improved automatic save detection and validation using the selected launcher, compatible profile families and active Steam account context when available. Unsupported unrelated or future-dated saves no longer outrank a compatible profile. Interrupted preset writes retain verified backups and refuse to overwrite externally changed saves.
+* Fixed intermittent RocketSwap crashes from legacy-controller polling. Disabled Quick Chats and scoreboard overlays no longer sample controllers unnecessarily; unambiguous Xbox bindings use XInput, while legacy driver calls run in an isolated helper so a driver failure does not terminate the main app.
+* Improved launch, cleanup and recovery handling: stopped false previous-session crash reports when logs are missing or stale, avoided starting a fresh item/title connection while the game is already running, and retained original preparation and cleanup failure details.
+* Improved item/title settings reloads during temporary file locks and handling of disconnected or reset connections. Already-restored supported game files and missing disposable cache files are handled more reliably, while unknown file changes and invalid backups remain protected.
+* Fixed shared special titles for Steam accounts and mixed Epic/Steam lobbies. Updated clients match the connected game account on either platform, while older viewers receive a compatible roster.
+* Fixed special scoreboard titles becoming faded or hidden when Rocket League refreshes the scoreboard. Disabling a title or letting its presence expire restores the original title appearance.
+* Fixed Rank Spoofer preventing special titles from starting, which could hide both the player's own title and everyone else's. Titles now prepare before the rank layer and work alongside custom season rewards and Instant Suite on the supported game revision. Restart Rocket League through RocketSwap after updating.
+* Improved recovery after interrupted launches with Rank Spoofer and custom season rewards, preserving title hooks and restoring verified game files in the correct order.
+* Private QA sessions now retry temporary authorization connection failures before closing. Explicit access denials still take effect immediately, and local diagnostics give clearer failure details. Successful checks keep their existing interval without extra routine Cloudflare requests.
++ Added automatic Discord sign-in: approve access in the browser and RocketSwap finishes signing in automatically. Manual code entry remains available under Having trouble signing in?, including a browser-for-code action and an explicit copy-sign-in-link option.
+* Temporary authorization connection failures, rate limits and unreadable responses now preserve the saved sign-in and offer Retry instead of discarding it. Explicit session rejection still requires signing in again. Existing device protection, role checks and QA admission remain enforced.
+
+v2.5.1 - Offline Spawning & Launch Recovery Update - October 22, 2026
+----------------------------------------
+* Reduced developer-title cloud traffic: idle clients stop routine title requests, active viewers receive an authenticated roster stream, and read-only polling with backoff remains available if the stream cannot connect. Developer publication stays opt-in, role-verified and time-limited. Cloudflare support is deployed; users need the updated client for push delivery.
+* Fixed local Epic display-helper startup when an encrypted certificate identity remains without its ownership marker, preserving the orphan for recovery and creating a fresh owned identity through the normal trust flow.
++ Added a saved 0-200% underglow brightness slider in Miscellaneous. 100% keeps the previous brightness; changes apply to garage and match lighting on the next launch, and toggling underglow preserves the chosen value.
+* Reworked items queued while Rocket League is closed to deliver automatically through the acknowledged local reward inbox after launching, using the same saved item IDs. Pending rewards are kept out of save pre-insertion and inventory refreshes until acknowledged so they can reach the NEW ITEM reveal.
+* Improved queued-item replay with batched delivery, retries, same-session duplicate prevention, and restoration after a new game session or connection. Rejected or unacknowledged pending rewards retain their IDs for retry.
+* Fixed repeated swap cleanup failing against an inactive journal's old baseline after a lower underglow or color layer had already been restored. Active recovery still verifies its original backup and preserves unrecognized external changes.
+* Skipped unnecessary Alpha Boost color-helper startup when no color-recovery record exists. Pending recovery remains mandatory and keeps its records if its helper is unavailable.
+* Corrected game-folder detection for nested Epic and Steam installations, preparation for the selected launcher, manual-folder fallback, and folder paths containing non-ASCII characters. Missing game folders are rejected before package preparation.
+* Added menu banner and preset-bridge compatibility for the newer supported game-menu revision, including native profile-picture preparation and restoration of that revision's exact original menu.
+* [RS-E01] Replaced several generic failures with specific guidance for helper startup, Windows Application Control, missing files, recovery verification, and incompatible decal packs. Menu appearance warnings now distinguish unsupported game revisions from missing assets, backup, cleanup, and file-access failures.
+* Added focused regression coverage for offline rewards, stable IDs, rotating saves, recovery ownership, game-folder selection, public error privacy, menu revisions, and underglow brightness. Targeted in-game QA is still required for affected users' launch/recovery cases, offline item reveals, and visual brightness.
+
+v2.5.0 - Preset Sharing & Reliability Update - October 21, 2026
+----------------------------------------
++ Added a small Cloudflare-hosted QA Launcher installer. It downloads and verifies the launcher, installs to %APPDATA%/RocketSwapApp/qa, and creates Start menu and optional Desktop shortcuts. QA Tester login is still required; repair preserves the previous installation.
+* Redesigned the QA installer to match the launcher: embedded stadium artwork and fonts, custom controls, rounded panels, download progress, and clearer completion and retry screens.
++ Added a QA Tester-only Private updates section below Latest updates, with separate Download, Launch and Remove controls for multiple private test versions. Test versions install separately under AppData/Roaming/RocketSwapApp/testbuild in account/version folders. Launch closes the current RocketSwap and waits for it to exit before opening the selected version; uninstall removes only that test version.
++ Private test ZIPs are stored in private R2 storage; the auth service checks the live QA Tester role before listing, downloading and using them. Shared private builds cannot sign in without QA Tester, including staff accounts.
++ Private sessions recheck access every two minutes and close when access is lost. Guests and other non-QA users can use the latest public release or older public releases; public downloads remain on GitHub.
++ Added shareable car preset codes for both Blue and Orange designs, including equipped items, painted variants, paint finishes, colors, a preset name, and an optional creator. New exports use shorter RS2 codes; existing RS1 codes remain readable.
++ Added a separate Preset codes tab with import previews and a persistent local design library. Saved designs support Copy code, Expand/Collapse, Delete, and Equip; collapse state is remembered and identical imports do not create duplicate entries.
++ Added direct local spawning of custom title text, color, and glow, with a refreshed title editor, color wheels, HEX controls, previews, and separate Spawn and Swap actions.
++ Added Settings > Developer > Play as a Rocket Swap developer for authorized Developer and Founder accounts. Enabling it displays RS DEVELOPER in pink with a pink glow beneath the developer's name on the in-game scoreboard, visible to other RocketSwap users running an updated version on either team.
+* Developer titles match the connected game account and work independently of profile pictures. No inventory title needs to be equipped; other players' titles are preserved. Turning the setting off withdraws the developer title, and inactive presence expires automatically.
+* Added focused local developer-title diagnostics for missing scoreboard titles and RocketSwap crash investigations.
++ Added a Close button on the Launch page to request normal Rocket League exit, wait for the game to stop, and then restore the local session. Incomplete recovery retains its backups and reports the affected step.
++ Added German as a selectable interface language, with translated navigation and common controls.
++ Added preset-code corruption checks, bounded decompression, saved-design validation, loadout verification, and rollback attempts after failed imports. Replaced recursive OLE clipboard restoration in the new live-export flow with copied clipboard data.
+* Live car-preset export and equip require launching Rocket League through RocketSwap and opening Garage > Customize Car. Removing a saved design only removes its library entry.
+* Improved preset import ownership checks for filtered or stacked painted items, normalized inventory IDs, and variants shared by both teams. Missing items are spawned only after an explicit verified-missing result; uncertain ownership stops the import to avoid duplicates.
+* Normal RocketSwap exit requests, including the window close button, Alt+F4, and tray Exit, now show "Please close Rocket League first." while the game is running. Windows shutdown and forced process termination are not blocked.
+* Reworked Car Colors with installed-game palette previews, editable swatches, custom primary and secondary rows, gradients, and clearer Save palette and Restore default controls.
+* Corrected swap-paint selection to follow the replacement item's paint support, and improved painted-package layout preservation and swap-operation coordination.
+* Item spawning now preserves the selected item, paint review, search, filters, and catalogue page instead of resetting navigation after success.
+* Improved scoreboard MMR and peak displays with persistent last-known ratings, clearer cached-value labels, fallback rating lookup, preservation of unaffected playlists, and fewer partial or unavailable-value placeholders.
+* Improved Discord Rich Presence classification for Freeplay, replays, and matches. Ranked activity can show the confirmed playlist, available MMR, score, remaining time, and overtime. Presence clears when Rocket League closes, connects to the signed-in Discord account, and includes a Join The Discord button.
+* Improved Discord IPC handling for incomplete or disconnected replies, with bounded reads instead of waiting indefinitely for missing frame data.
+* Updated Magic Rank artwork to the pinned IngameRank tier and division PNGs, retaining their license and attribution.
+* Moved JoyToKey controls from Launch to Settings, with an On/Off button and Detected / Not detected status.
+* Strengthened local spawned-inventory cleanup and launch replay using the existing persistent registry and a session-recovery watcher. RocketSwap selections are retained; this does not remove officially owned account inventory.
+* Improved original-menu restoration and coordination with season-reward rollback so one recovery operation cannot put the RocketSwap menu advertisement back after another removes it.
+* Refined dropdowns, dialogs, navigation, and compact-window layouts. Stats-exporter setup now normalizes its section and ports while preserving unrelated configuration and an existing packet-rate revert choice.
+* Updated custom-decal import and recovery around the No Decal (SkinID 0) workflow; the owned-decal replacement-target selector has been removed.
++ Added local underglow with an Underglow tab in Rocket League's Customize Car menu, separate Blue/Orange settings, mode selection, color previews, and corrected icon proportions. In-match lights apply only to the local player's car.
+* Replaced the profile-picture overlay with native in-game portraits, corrected color and alpha handling, and fixed scoreboard and Play-button freezes. Profile pictures have their own Miscellaneous tab; native profile pictures and Rank Spoofer cannot be enabled together.
+* Restored online connectivity for Rocket League Windows build 10897 by preserving the official authenticated persistent connection. Local live-item delivery now uses a separate session-token-protected inbox with game acknowledgements, stable item IDs, batched delivery, retries, and reconnect handling.
+* Reworked Ping Spoof to use the local controller's existing ping-reporting function while retaining the real ping on the local display. Fixed and random-range settings apply after restarting Rocket League through RocketSwap.
+* Preserved locally spawned preset selections across session cleanup and replay, while respecting subsequent normal-play changes. Fixed spawned paint finishes reverting during gameplay and goal respawns.
+* Fixed Spawn selected validation so selected-item batches use their own checks.
+* Improved Name Spoofer account lookup for batched player responses and the updated account route, preserving other players and authentication/error responses. Moved proxy startup after package preparation and prevented stale cleanup/watchdog processes from restoring over a newer proxy session.
+* Fixed an old RocketSwap session's cleanup removing a newer session's local item connection during relaunches or version changes, which could prevent spawned items from appearing in online matches.
+* Reused RocketSwap's certificate identity across launches with Windows user-encrypted key storage and exact certificate ownership checks. Added Settings > Automatic certificate removal; it is off by default, so the owned certificate remains trusted unless removal is enabled. Proxy settings are still restored when the session ends.
+* Reduced repeated item/title and paint-finish launch preparation by speeding up package key selection while preserving full package validation and recovery.
+* Added verified preparation caches for native profile pictures and underglow, with rebuilds after game, image, settings, or patcher changes. Missing or corrupt cache entries are rebuilt; recovery retains verified original-package backups.
+* Simplified Miscellaneous navigation and camera/profile-picture panels, placing Underglow after Performance. Native appearance, ping, and inventory preparation keep recovery journals and restore only recognized session changes.
+* Full in-game preset-code export/equip and local-title behavior in public matches and after goal respawns still need targeted QA.
+- Removed the catalogue-wide Spawn all toolbar shortcut. Individual spawning, Spawn selected, and Spawn all paints remain available.
+- Removed the separate Fix overlays / Revert card from Settings; the Fix items and titles connection control remains available.
+
+v2.4.1 - Role Styles & Guest Access Update - October 5, 2026
+----------------------------------------
++ Animated role colors: usernames and role names use the configured primary and secondary colors. The secondary color moves right as a repeating wave, with no separate color circles.
++ Added the supplied role icons, including animated VIP Supporter and Elite Supporter icons.
+* Account cards show the role below the username in a dark rounded badge for better readability over banners.
+* Profile role badges match the role badge under the account-card username: same background, border, rounding, font and icon sizing, with animated role colors.
++ Guest access: Discord members with Guests can use RocketSwap without Early Access. Early Access remains allowed, and account bans still apply. Guests is displayed in the account card and profile with the same animated #5E6AD2 / #9B6FE8 gradient as Early Access.
+* Updated live authentication messages to name Early Access or Guests instead of the old Beta Tester requirement.
+
+v2.4.0 - Customization, Donation & Reliability Update - October 4, 2026
+----------------------------------------
++ Custom quick chats: create your own messages for global or team chat, with keyboard and controller shortcuts.
++ Custom sounds: import MP3 clips for flip resets, the Standard goal explosion, and crossbar hits, with clip previews and options to restore the original sounds.
++ Donate page: a dedicated place to support RocketSwap and view supporter information.
++ Donation reminders: the first eligible use of v2.4.0, including after upgrading from v2.3.2, shows a reminder with Donate and Close buttons. A clear 10-second countdown runs before Close becomes available. Reminders repeat every 7–14 days per account, with the schedule shared across devices. Donations remain optional.
++ Lobby arena selection: choose from 10 supported lobby backgrounds, or return to the game default. Restart Rocket League through RocketSwap to apply your selection.
++ Paint appearance: Gold, Rose Gold, White Gold, Onyx, and Platinum appear alongside the existing paints in one picker for compatible spawned items.
++ Player Platforms overlay: show PC, PlayStation, Xbox, and Nintendo Switch icons beside scoreboard ranks.
++ Animated page backgrounds: optional Constellation and Starfield backgrounds in Settings.
+* Refreshed Equip Items and item-swap layouts with more consistent controls, clearer item reviews, and better scrolling.
+* Expanded presets with export, import previews, and a searchable saved-preset library for spawned items and item swaps.
+* Improved title management with clearer Swap and Spawn actions, searchable title swaps, and a Revert all option.
+* Reworked the Camera page with grouped range cards, a compact enable control, and clearer instructions for applying changes.
+* Added Heroic launcher artwork and clearer launcher availability labels.
+* Updated several navigation icons, including Donate, Presets, Miscellaneous, and notifications.
+* Improved repair feedback and added Settings → Fix items and titles → Fix connection for item/title connection failures, including “items and titles were skipped.” Close Rocket League before using it.
+* Improved Fix overlays and added Revert to restore the previous packet rate while preserving other game settings.
+* Improved the MMR Tracker with separate session changes, wins, losses, and streaks for each ranked playlist.
+* Refreshed the dashboard and published-update views, and added a persistent banner when a newer version is available.
+* Improved restoration of locally spawned items after restarting or reconnecting, with stable item IDs, fewer duplicate entries, and recovery from interrupted inventory writes.
+* Fixed custom decal texture handling for texture formats, mip levels, and transparency. Invalid artwork is rejected, and original decal redirects are restored correctly.
+* Made the Discord main-menu advertisement temporary, with restoration after RocketSwap game sessions and recovery from failed or interrupted launches.
+* Fixed registered painted bodies, including Octane, losing their paint during loadout refreshes.
+* All gameplay overlays now default to off on fresh installations or when no saved overlay settings exist: MMR Tracker, Ball Speed, Magic Rank, Scoreboard MMR, and Player Platforms.
+* Existing saved settings are preserved when updating. FPS and input overlays, tracking, custom quick chats and sounds, and other optional feature switches remain off until enabled.
+
+v2.3.2 - Diagnostic Flood Protection Hotfix - September 29, 2026
+----------------------------------------
+* Prevented repeated diagnostic spam by allowing each distinct issue immediately while suppressing the same issue for the same Discord account for 24 hours, with matching protection in both the app and reporting service.
+* Made duplicate detection ignore changing timestamps and PC specifications while keeping the feature, public error, and technical cause as the issue identity.
+* [RS-H04] Improved ratings diagnostics so repeated failures report a stable transport or response cause instead of repeatedly forwarding the same generic warning.
+
+v2.3.1 - Diagnostic Reporting & Reliability Hotfix - September 28, 2026
+----------------------------------------
+* Improved opt-in error reports with a smaller allowlisted payload that removes duplicated and unnecessary hardware details while retaining the system information needed for support.
+* Improved root-cause reporting so technical explanations already produced by RocketSwap's backend are preserved for the private diagnostic report instead of being replaced by a generic placeholder.
+* Added targeted automatic investigation when an error path has no lower-level explanation, including bounded Rocket League crash-signature checks, title-helper availability checks, and tracking-configuration checks.
+* Improved Rocket League exit diagnostics with specific evidence for missing or unreadable logs, video-memory failures, graphics-device failures, corrupted or unrecognizable package data, and crashes without a recognized signature.
+* Improved Discord diagnostic reports with a clearer summary, authenticated Discord account mention, captured-versus-investigated cause labels, and a complete reduced JSON attachment for deeper troubleshooting.
+* Updated the diagnostic consent notice to describe the reduced data set, automatic evidence checks, local redaction, and the fact that complete Rocket League logs are never attached.
+
+v2.3.0 - Inventory, Car Colors & Reliability Update - September 26, 2026
+----------------------------------------
++ Added Ctrl-click selection and Spawn selected for batching multiple catalogue items, with clearer category ordering and separate Spawned Items and Spawned Titles views.
++ Added local title spawning while Rocket League is running, with a dedicated Titles tab and controls to review or remove spawned titles.
++ Added experimental Ping Spoof controls for a fixed value or a range of displayed ping values. The feature uses a local match relay and may affect connection stability.
++ Added an optional Help Improve Rocket Swap setting for automatically sending detailed error reports to the development team. Reporting is disabled by default and requires a separate acknowledgement and explicit consent before it can be enabled.
+* Saved custom car-color palettes now reapply automatically when launching Rocket League through RocketSwap after a game or app restart; session recovery restores the stock game file when RocketSwap closes.
+* Redesigned the Car Colors page with palette-row navigation, a larger preview, a 5-by-3 swatch editor, an inline color wheel, exact hex entry, and retained gradient and restore controls.
+* Updated the WebCache menu advertisement patch for the known Rocket League shell revision, with a safe skip when an unknown game revision is detected.
+* Fixed Spawn All paint variants so only products individually marked paintable receive colors; products without verified paint metadata remain unpainted.
+* Changed Tracker to start disabled until a user explicitly opts in, and remember that choice for later launches.
+
+v2.2.0 - Launch, Authentication & Connectivity Update - September 20, 2026
+----------------------------------------
++ Added optional JoyToKey launch support. RocketSwap detects supported JoyToKey installations, enables the Launch-page checkbox only when available, explains the requirement when unavailable, and safely closes and restarts JoyToKey before launching Rocket League.
+* Fixed Discord authorization failures after device-key migration or an authorized PC change by selecting the exact protected Windows key referenced by the session instead of assuming the original key name.
+* Improved Discord authorization reliability on computers with an inaccurate Windows clock by calibrating signed requests against the authenticated server time before validation.
+
+v2.1.0 - Interface, In-Game Inventory & Reliability Update - September 15, 2026
+----------------------------------------
++ Added a new native installer with staged installation, backup and rollback recovery, cancellation safety, and protection against unsafe archive paths.
++ Added in-game item spawning so supported inventory items can be added while Rocket League is running.
++ Added custom profile-picture support in the Rocket League lobby.
++ Added system-tray options for quick access to RocketSwap actions while the app is minimized or running in the background.
++ Added a separate Season Rewards displayed-wins control with Original and 0-10 choices alongside the existing reward-level selector.
++ Added packaged repair helpers and verified repair archives for restoring the title, rank, texture, overlay, and other supporting runtimes.
+* Refreshed the native interface and polished layouts, controls, panels, dialogs, and visual consistency throughout the app.
+* Improved launch speed and reduced unnecessary work during launch preparation.
+* Improved Titles, Custom Textures, overlays, and Workshop Maps with more reliable setup, application, restoration, and error handling.
+* Changed Scoreboard MMR from a separate overlay into current and peak MMR prefixes on Rocket League's native scoreboard player names.
+* Improved lobby profile-picture recording and runtime input handling with one shared controller decoder and clearer setup guidance.
+* Updated the in-game RocketSwap Discord advertisement with corrected clickable formatting, refreshed colors, and the current discord.gg/rocketswap invite.
+* Improved the production and repair pipelines with self-contained title and rank helpers, runtime validation, and verified helper-file packaging.
+* Fixed local item spawning failures, duplicate handling, save discovery, and live-session inventory updates.
+* Fixed Rank Spoofer errors and improved independent rank, Season Reward level, and displayed-wins restoration.
+* Fixed custom arena colors across normal, colorblind, lookup, font, and default team-color data, with safer preparation and verified stock restoration.
+* Fixed arena Restore depending on proxy startup, stale picker previews, and settings loss when a proxy reload fails.
+* Fixed Tracker's live-score gradient drawing outside its rounded panel.
+* Fixed several startup, failed-launch, game-exit, and restore errors across saved customizations and supporting helpers.
+* Organized the developer handoff and release guidance for building, testing, repairing, and publishing the update.
+
+v2.0.0 - Native C++ Rewrite & Complete Experience Update - September 6, 2026
+----------------------------------------
++ Added local inventory spawning from the item catalogue, including individual painted variants, one-click spawning of every supported paint or the complete catalogue, owned-item detection, duplicate prevention, and verified removal of one or all RocketSwap-created inventory items.
++ Added Fake Friends for creating, enabling, disabling, and removing local-only Epic friend entries that are applied through the launch-scoped proxy while RocketSwap is running.
++ Added portable preset ZIPs for exporting and importing equipped items, title replacements, overlays, FPS-overlay settings, and other shareable preferences, with size limits and a strict extraction whitelist that excludes account identifiers, logs, match history, and proxy data.
++ Added exact custom arena team colors with separate blue and orange color wheels, HEX input, verified package staging, stock-palette backup, and one-click restore.
++ Added Force Arena for applying a selected compatible arena's scenery layers locally across standard arenas while preserving gameplay and boost-pad actors, with up-front disk-space checks, reversible backups, rollback, and selective restore when a newer game package is detected.
++ Added extended Rocket League camera ranges for FOV, distance, height, angle, stiffness, swivel speed, and transition speed through the signed live configuration path.
++ Added a custom local profile picture for the in-game scoreboard and goal-replay banner, with PNG, JPG, JPEG, and WebP import plus keyboard or controller scoreboard bindings.
++ Added a lightweight Rocket League-only performance counter with independent FPS and frame-time readouts, adjustable scale and corner placement, and automatic hiding when the game closes.
++ Added a fully portable release option: RocketSwap now runs directly from its release folder without an installer, registry entries, Start Menu shortcuts, desktop shortcuts, or an uninstaller.
+* Rebuilt the primary RocketSwap desktop client from the C# WinForms/WPF/Avalonia shell into a C++20 application using native Win32 windowing, Direct3D 11 rendering, and a custom Dear ImGui-based component layer, while retaining proven private helper engines where a feature has not yet been migrated natively.
+* Replaced the previous mixture of desktop UI frameworks with one consistent design system for colors, typography, spacing, motion, icons, controls, dialogs, notifications, navigation, and page layout.
+* Reworked the window with native borderless chrome, Windows snapping and Snap Layouts, rounded corners, per-monitor DPI scaling, live repainting while moving or resizing, keyboard navigation, a collapsible icon rail, and responsive layouts from compact windows through maximized 1080p and 1440p displays.
+* Improved rendering compatibility with a Direct3D 11 WARP fallback when a hardware graphics device is unavailable, runtime-scaled Inter fonts, DPI-sharp vector navigation icons, a flip-model swap chain, and user-selectable reduced motion.
+* Reworked Items into a unified catalogue for local spawning and visual swapping, with grid and list views, search, category and rarity filters, owned-only and paintable-only modes, licensed-item filtering, compatibility-aware donor selection, artwork culling, pagination, and custom Gold Rush color controls.
+* Updated the bundled Rocket League item database and key data from the latest product and key dumps, keeping the catalogue and swapper resources current.
+* Reworked Equip Items into a single management area for prepared item swaps, spawned local items, player titles, and saved presets, including persistent selections, per-entry revert actions, bulk cleanup, and Restore Originals controls.
+* Improved title customization with owned-title discovery, catalogue filtering, persistent launch-ready replacements, reusable color-and-glow presets, custom text/color/glow design, and in-process hosting of the signed title proxy bridge instead of opening a separate visible helper.
+* Reworked Tracker and in-game telemetry around a native runtime with live match state, playlist ranks, session results, recent history, player and team statistics, peak MMR, ball speed, match events, and dedicated Magic Rank, Peak MMR, MMR Session, metric, scoreboard, and profile-picture overlays.
+* Improved overlay editing with live visual previews, independent enable, opacity, scale, and position controls, configurable scoreboard bindings, and a redesigned Xbox, PlayStation 4, PlayStation 5, and keyboard/mouse input-overlay workflow.
+* Reworked Custom Textures into dedicated Decals, Balls, and Boost HUD libraries with ZIP/7Z and image import where supported, body-aware decal routing, rename/remove controls, active-pack tracking, required local inventory-slot creation, and recovery of an applied texture even when its original imported pack is no longer listed.
+* Improved Workshop Maps with native BakkesPlugins browsing and downloads, responsive searching/filtering/pagination, ZIP package inspection, selectable Labs targets, progress reporting, package-identity checks, rollback, verified backups, and protection against restoring stale arena files over a newer Rocket League update.
+* Strengthened launch handling for Epic Games, Steam, and Heroic with automatic installation detection, saved manual game-folder setup, duplicate-launch blocking, launch-scoped item/title/rank/name/Fake Friends preparation, best-effort intro branding, and clear recovery errors when a required helper or game resource is unavailable.
+* Strengthened recovery across startup, game exit, failed launch, and application shutdown: prepared item swaps remain saved but original packages are restored after each session; stale item, rank, arena, car-color, branding, hosts-file, certificate, and proxy state is recovered or cleaned up; closing during a match waits in the background and restores files after Rocket League exits.
+* Improved security and dependency handling with Discord authorization backed by Windows CNG device keys, bounded helper execution, safer command-line quoting, atomic configuration writes, SHA-256 package and download checks, trusted-publisher verification for updates, and a statically linked MSVC runtime for the native executable.
+* Hardened the production pipeline with clean x64 CMake/Ninja builds, whole-program optimization, reproducible-build flags, exploit-mitigation linker settings, optional code signing, protected private bridge assemblies, source/debug-artifact rejection, and a SHA-256 portable release manifest.
+* Preserved English, French, Spanish, and Arabic interface choices, Discord Rich Presence, Custom Car Colors, painted item swaps, custom textures, Workshop Maps, title and rank customization, Name Spoofing, the input overlay, and the unified Console inside the redesigned client.
+- Removed the legacy C# desktop shell and its WinForms, WPF, Avalonia, and third-party control dependencies from the primary interface runtime.
+
+v1.5.6 - Smart System Report & Colored Gold Rush Recovery Update - August 18, 2026
+----------------------------------------
++ Added evidence-based diagnostic findings for compatibility-service and GitHub outages, DNS, TLS, timeout, and HTTP failures, conflicting Rocket League installations, invalid configured paths, and inconsistent recovery state. Rocket League versions written with commas or dots are normalized before comparison, and an unavailable or `Unknown` supported version is reported as verification unavailable instead of a confirmed game-version mismatch.
++ Added detailed multi-page PDF and complete TXT exports plus a support-bundle ZIP containing the PDF, TXT, structured JSON evidence, complete Rocket Swap and scan logs, and a SHA-256 manifest. Exports remain disabled until the full scan finishes, and the live virtualized log view remains responsive throughout collection.
++ Added a fail-closed v1.5.6 Body Paint migration that adopts an unjournaled overlay only when the exact pre-existing Modded save, family-scoped clean mirror, flat one-time backup, Product ID, item instance, and applied paint all corroborate. Rotated, stale, missing, or conflicting evidence is reported without overwriting a profile save.
+* Rebuilt RocketSwap System Report into a consent-based smart diagnostic tool that captures the complete current Rocket Swap Console when opened from Settings, safe option states, installed and selected mods, launcher and recovery state, Windows evidence, and Steam, Epic Games, Heroic, and Rocket League installation details.
+* Hardened System Report privacy with a one-use, current-user authenticated handoff, allowlisted collection, repeated redaction before export, explicit coverage warnings when evidence is unavailable, and a strict rule that local-only paths, auth, session, and device data are never exported or uploaded automatically.
+* Fixed inactive Colored Gold Rush swaps surfacing an incomplete launch-backup error during unrelated launcher cleanup. Colored Gold Rush recovery now serializes backup and restore operations, atomically commits its launch journal, finds backups moved during AppData migration, verifies the restored package, and safely clears stale recovery state only when SHA-256 proves the installed boost package is already original; genuinely modified packages without a verified backup remain blocked.
+* Fixed protected builds writing the Colored Gold Rush launch journal as an empty `{}` record, which blocked launch with "The launch backup record is incomplete." Recovery state is now written and read with explicit stable JSON fields, while affected legacy records use the configured Rocket League CookedPCConsole path and canonical launch backup to restore and hash-verify the original boost package before the stale journal is cleared.
+* Fixed Body paint-only swaps and painted body package swaps by applying ProductPaint to the exact equipped target instances instead of unreliable package materials. Body paint ownership is journaled per save family and item instance with write-ahead recovery, launch-without-mods reconciliation, exact original-paint restoration, and preservation of newer in-game changes.
+* Fixed Rocket League launch being blocked when a selected Body swap was created by the retired crash-prone ProductAsset redirect system. Legacy Body manifests now bypass the redirect engine so other selected swaps and the game can launch; recreate an affected Body swap once to generate its safe launch-only body package.
+* Fixed a silent pre-launch block after successful Body paint preparation. The launcher was formatting the Item Manager's JSON before attempting to verify it, discarding the structured success result and stopping before the Epic or Steam launch request. Rocket Swap now captures the raw result, verifies the durable paint journal, and reports an explicit error if a structured result is ever missing.
+* Reworked painted Decal, Boost, Wheel, and Trail swaps to build reversible target-isolated packages rather than globally painting a shared donor. Redirect state is upgraded to v8 so older global/donor-painted state is restored and rebuilt instead of silently reused.
+* Fixed multiple painted swaps failing when they shared one donor package. Bubbles to Crimson Sparkles and Flamethrower to Purple Sparkles can now coexist as separate target-owned auxiliaries while the shared Sparkles donor and TAGame remain unchanged.
+* Fixed Titanium White Laser Wave III and other isolated painted items using a single guessed RGB value. Package painting now preserves Rocket League's installed multi-channel ProductPaint palette, including its distinct Tertiary and Balanced values.
+* Fixed the Anyone Can Cook goal explosion error by using its installed nested `explosion_courgette.FX` ProductAsset path, and corrected all eight S13 rank decal ProductAssets so S13 Champion resolves to its real rank-specific asset.
+* Re-enabled the Miscellaneous page after its remote feature status was left disabled.
+* Fixed Custom Decals, Boost Meter, and Balls failing or crashing by validating every required file and working path before processing, returning one structured backend error for invalid requests, and preventing missing Ball images from being mistaken for the current directory.
+* Hardened shared Custom Decal, Boost Meter, and Ball recovery against stale, divergent, stacked, locked, migrated, or unverifiable records. Restore now hashes live ranges, files, and appended tails, preflights every conflict before writing, quarantines stale canonical recovery data transactionally, and blocks unknown legacy state instead of restoring obsolete bytes.
+* Fixed duplicated Scale and Opacity percentage text in Tracker's Overlays Appearance page by removing the redundant labels and keeping each slider's built-in live value as the single readout.
+* Rebuilt the shipped Python 3.13 x64 Item Manager and Custom Texture backends plus Rocket Redirect Safe so protected builds include the new recovery, catalog, paint-isolation, and state-v8 fixes.
+
+v1.5.5 - Item Swap Recovery & Launch Reliability Hotfix - August 14, 2026
+----------------------------------------
+* Fixed item swapping becoming permanently blocked after Epic/Steam Verify or a Rocket League update when the live TAGame.upk belonged to the current game build but Rocket Swap's durable swap state and immutable backup belonged to the previous build. When optional package-GUID metadata is unavailable, Rocket Swap now verifies the installed RocketLeague.exe and performs full package-and-catalog validation before adopting the current live game data as the new immutable base; the live file is never overwritten, stale redirects are cleared, and generation, application, restoration, and safe mod deletion can continue without another Verify loop.
+* Reworked V11 item-swap reconciliation so startup recovery, swap generation, launch application, restoration, launcher cleanup, and mod deletion use the same recovery policy. Exact live, redirected, and immutable-base SHA-256 hashes, package identities, auxiliary package state, and backup integrity are checked before existing state is reused, restored, or replaced, with explicit recovery-evidence and decision logs when files changed outside Rocket Swap.
+* Hardened interrupted item-swap transactions against stale, foreign-install, corrupt, missing, and externally updated recovery data. Every journal path and fingerprint is validated before the redirect engine can run; Rocket League must be closed; all required rollback copies are preflighted before the first write; and each live and rollback file is revalidated under exclusive file ownership so a game update or platform Verify can never be overwritten by an old rollback artifact.
+* Serialized V11 validation, application, restoration, state inspection, paint lookup, and compatibility analysis to prevent overlapping cleanup operations from racing on the same TAGame transaction. Recovery logs are emitted after the transaction lock is released, and repeated unresolved cleanup failures are throttled instead of hashing and logging every two seconds.
+* Fixed Rocket League being blocked before the Epic or Steam launch request when the clean-state item-swap check accidentally invoked unrelated Body Paint and Colored Gold Rush cleanup. When no launcher-applied mods exist, the launcher now inspects and restores only active V11 item swaps, so an incomplete historical Gold Rush backup record cannot cancel an otherwise valid launch.
+
+v1.5.4 - Universal Intro Branding Hotfix - August 14, 2026
+----------------------------------------
+* Added specific `INTRO_BRANDING_SKIPPED` Console diagnostics and independent AppData logging with the failed stage and underlying reason, and improved compatibility with redirected Documents and OneDrive paths, long paths, clean installations through an embedded branding asset, bounded helper execution, and transactional WebCache backup and recovery.
++ Added 12 premade Custom Title color-and-glow presets based on Rocket League's built-in title styles, including Grand Champ, RLCS, Ranked, Champion, Pink Glow, Developer, and Titanium.
+* Reworked the Rocket Swap branded start screen as a best-effort launch feature for Epic Games, Heroic, and Steam; Rocket Swap now discovers every independently compatible live WebCache logo without depending on Launch.log, BattleCars generation, locale, event dates, or exact process identity, while locked, malformed, inaccessible, or cloud-only entries are skipped individually instead of failing the entire branding attempt.
+* Changed all intro-branding failures to fail open: missing resources, helper errors or timeouts, cache incompatibility, staging, installation, journal, verification, and recovery errors can no longer disable Launch, block the platform request, close or terminate Rocket League, or trap Rocket Swap during exit. Rocket League continues launching without the branded intro when necessary.
+* Fixed valid intro-branding launch journals being rejected on non-US regional formats when Newtonsoft converted an ISO UTC timestamp into a culture-formatted Date token such as `13/08/...`; persisted timestamps are now read as typed UTC values without culture-sensitive string conversion.
+* Fixed Custom Title colors and glows rendering incorrectly or appearing inactive by validating Rocket League's six-digit color format and writing both the title category styling and resolved title color fields.
+* Fixed source titles inheriting a previous custom title's text in the title picker; cached launch-only rewrites no longer replace canonical source names, so titles such as Backup Plan remain reusable for new custom swaps.
+
+v1.5.3 - Item Swap Recovery Hotfix - August 13, 2026
+----------------------------------------
+* Fixed Rocket Swap becoming blocked before or after launch when an active item-swap journal remained after TAGame.upk was changed by Custom Car Colors, game verification, or an update; startup now distinguishes a verified replacement game generation from a same-generation conflict, safely adopts verified updated files or restores the immutable pre-swap files, clears the stale journal automatically, and reapplies saved car colors after recovery.
+* Preserved unexpected same-generation game-file changes in a SHA-256-verified recovery copy before automatic item-swap cleanup, and stopped the launcher monitor from repeating the same blocked restore error every two seconds when manual repair is still required.
+
+v1.5.2 - Launch & Match Reliability Hotfix - August 12, 2026
+----------------------------------------
++ Added Early Access role support, allowing Discord members with the Early Access role to authorize and use Rocket Swap alongside Beta Testers.
+* Fixed Rocket League launches being blocked when multiple production BattleCars configuration generations or locales are cached but completed launch history cannot identify the active one; Rocket Swap now automatically prepares a safe branded union of every viable identity for the selected platform, then verifies the exact live-session identity, logo URLs, cache files, and installed hashes before allowing the launch.
+* Fixed valid Steam launches being terminated when Rocket League's current `Launch.log` contained the correct new-session identity but Windows or a cloud-backed Documents folder exposed an older filesystem modification time; running-session verification now binds the log's embedded open timestamp directly to the exact RocketLeague process start while still rejecting unfinished logs from prior processes.
+* Fixed online match joins failing with a `Package 'TAGame' version mismatch` after Custom Car Colors restored a whole-file backup from an older Rocket League build; Rocket Swap now retires legacy TAGame backups, automatically starts and verifies Epic or Steam file repair when an outdated package is already installed, restores stock palettes inside the current game package without changing its network identity, and installs palette changes transactionally with rollback and SHA-256 verification.
+
+v1.5.1 - OneDrive Launch Reliability Hotfix - August 12, 2026
+----------------------------------------
+* Fixed Rocket League launches being blocked when OneDrive or another cloud-sync provider leaves an archived Launch-backup log visible but temporarily unreadable; inaccessible archived logs are now skipped after retries while the current Launch.log remains strictly validated.
+
+v1.5.0 - Item Swapping, Customization & Reliability Update - August 11, 2026
+----------------------------------------
++ Added Custom Quick Chat with up to 20 persistent keyboard or controller shortcuts, separate All Chat and Team Chat targets, and focus-only activation while Rocket League is in the foreground.
++ Added Custom Sounds for replacing 11 car, impact, and stat-event cues from MP3, WAV, OGG, FLAC, or M4A files, with clip-length warnings, verified per-sound backups, and independent restore controls.
++ Added Custom Car Colors, preserving Rocket League's original Primary and Accent palettes while appending up to six editable custom rows with exact swatches, generated gradients, saved settings, and one-click vanilla restore.
++ Added Live Title Swap and a Custom Title designer: choose an equipped source title, map it to another catalog appearance or custom text, color, and glow, preview it, and select it for the next launch.
++ Added optional Discord Rich Presence with live playlist, MMR, score, and match-clock details plus a Discord invite button; it is off by default and uses Discord's local IPC connection.
++ Added 2,317 bundled item pictures and automatic read-only recovery of remaining missing artwork from installed Rocket League files into Rocket Swap's AppData cache.
++ Added an installed-game paint compatibility scan that labels item and paint combinations as fully supported, partially supported, or unsupported before generation.
++ Added live section-health notices so known-broken pages can warn or be temporarily unavailable, while download or parse failures leave every page enabled.
++ Added transactional logo installation and recovery with verified backups, file guards, tamper checks, and a durable launch journal.
+* Reworked Tracker with a persistent on/off switch and dedicated Overview, Analytics, Match History, Players, Overlays, and Settings pages, adding possession, boost, ping, match-feed, and richer session charts; live match data stays on the local Stats API connection, while MMR lookup sends only the selected platform and public player identifier to Tracker Network.
+* Reworked Item Swapping into a guided item-you-equip / item-you-see flow with category navigation, owned-item detection, accurate artwork, persistent launch selection, and generated mod cards.
+* Replaced the legacy generated-package item-swap path with launch-scoped ProductAsset redirects that preserve the owned target identity, apply selected swaps as one batch, reject conflicting external state, and restore from hashed backups after the session.
+* Improved painted swaps so body paint follows the currently equipped target without changing cars, wheel and boost effects recolor more completely without losing brightness, and custom Gold Rush hex colors are applied only for the launch then restored from a verified backup.
+* Improved compatibility with localized Rocket League logs, including day/month and month/day dates, non-UTF-8 player names, cloud-synced timestamps, incomplete sessions, and stale crash logs.
+* Further polished Dashboard, Guide, Console, Settings, mod cards, dialogs, category sidebars, navigation icons, dropdowns, and responsive layouts, including fixes for overlapping Guide content and theme-inconsistent Console surfaces.
+* Strengthened the mandatory Rocket Swap start-screen flow for Epic Games, Heroic, and Steam.
+* Bound running-session branding verification to the exact RocketLeague.exe process and start time, with automatic fail-closed cleanup limited to unverified game processes created by the current launch attempt.
+* Fixed Input Overlay crashes or blank controller art when a sprite is missing or resolved from the wrong resource path, and made the PS5 layout render its complete resting controller while disconnected.
+* Strengthened Name Spoofing's explicit security and account-risk acknowledgement and clarified launch-only staging, Epic Account ID autofill, name-length validation, and cleanup guidance.
+* Fixed Rocket League launches being blocked for some clean or updated installations because the compiled intro-logo helper was shipped without required native image-processing files.
+* Fixed valid regionally formatted Launch.log dates such as 04/08/2026 being rejected as missing or invalid during protected startup recovery; canonical Rocket League rotations, including incomplete prior-session rotations, now identify the current session within a bounded window, while unmatched, conflicting, missing, or malformed evidence remains blocked.
+* Fixed the Launch page remaining stuck on Cancel pending after a verified Rocket League session ended; it now returns to Ready while branding stays protected internally against delayed or restarted game processes, then cleans up automatically after Rocket League and all supported launch surfaces remain closed for 15 seconds.
+* Fixed stale legacy launch journals and rotated diagnostic log history falsely leaving Launch on Cancel pending before Rocket League started; fully reverified legacy branding now returns to a protected Ready state, while genuinely issued requests and unverifiable recovery remain fail-closed.
+* Fixed fully verified protected-Ready states trapping Rocket Swap open when a supported platform launcher or broker stays active. Closing now offers an explicitly acknowledged Exit & Leave Branding option only after rechecking the durable state, installed hashes, platform scope, and live file guards; the mandatory branded start screen, backups, and recovery journal remain installed for next-start verification, while live monitoring and file locking end at exit and running, changing, corrupt, or issued-but-unverified launch states remain blocked.
+* Fixed harmless BattleCars cache-generation and configuration-path rotation falsely invalidating an otherwise unchanged mandatory start-screen installation; it is accepted only when the production platform, locale, logo URLs, source provenance, selected cache files, and installed hashes remain fully covered.
+- Removed unrelated Startup.upk, item-data, and key-data prerequisites from intro-logo preparation, and improved Console errors so preparation failures show their actionable cause instead of a generic launch-resource message.
+- Removed Input Overlay input statistics/APM, stick trails, trigger-value labels, and backdrop controls from the current overlay interface.
+
+v1.4.2 - Account Security & Dashboard Update - July 28, 2026
+----------------------------------------
++ Added a Discord-authenticated account Dashboard at rocketswap.dev/dashboard with profile information, Rocket Swap membership date, and a redacted summary of the currently linked device.
++ Added secure self-service Change PC transfers through the Dashboard and Rocket Swap, with a 10-minute authorization window, matching six-digit verification codes, explicit final confirmation, old-session sign-out, and a 24-hour cooldown.
++ Added app-specific ECDSA P-256 device keys, preferring TPM-backed Windows storage and using a non-exportable software fallback when needed, without collecting raw hardware serial numbers.
++ Added versioned Terms of Service and Privacy Policy review inside Rocket Swap, with explicit consent required before Discord authorization.
+* Migrated authentication, account, consent, session, and device-link records to Cloudflare D1, with signed device proofs, replay protection, safer legacy-account migration, and stronger session invalidation.
+
+v1.4.1 - Backup Validation Hotfix - July 27, 2026
+----------------------------------------
+* Fixed startup backup validation falsely treating any retained mod package as proof that the matching Rocket League file was modified.
+* Hardened interrupted-operation recovery by recording potentially applied mods before game files are changed; backup validation now uses that durable applied-mod state instead of version-specific file fingerprints.
+* Improved backup errors to show the configured Rocket League folder, making it easier to identify when a different Steam, Epic, or Heroic installation was verified.
+
+v1.4.0 - Overlay, Tracker & Reliability Update - July 25, 2026
+----------------------------------------
++ Added an Input Overlay for PS4, PS5, Xbox, and keyboard/mouse layouts, with persistent settings for colors, Rocket League-only visibility, auto-start, input statistics, stick trails, trigger values, backdrop, position, scale, and opacity.
++ Added Tracker with live match and session data, player rank/MMR and scoreboard stats, recent-match filters, and customizable click-through in-game widgets that can be moved, resized, reset, and locked.
++ Added RocketSwap System Report, a standalone read-only diagnostic tool that creates local PDF or TXT reports for support without automatically sending data.
++ Added a System Report button in Settings so the diagnostic tool can be opened directly from Rocket Swap.
++ Added one-click Rocket League file verification for Steam and Epic Games in Settings, with safe manual Verify/Repair guidance for Heroic.
++ Added Spanish and Arabic interface languages alongside English and French.
++ Added Sunset Drift, Golden Hour, Midnight Rose, and Abyssal Teal themes, and made Cobalt Velocity the default theme for new users.
++ Added a Gold Rush (Alpha Boost) color picker with a color wheel, exact hex and brightness controls, a live preview, and color baking into generated swaps.
+* Reworked the dashboard, sidebar navigation, Launcher, Settings, Guide, Console, Item Swapping, Workshop Maps, mod and removal views, Titles, Rank Spoofing, and Name Spoofing interfaces with consistent controls and more responsive layouts.
+* Improved Workshop Maps with selectable Labs replacement arenas, per-arena backup and restore, cached and prefetched browsing, and safer atomic installs that stay blocked while Rocket League is running.
+* Improved startup and page switching with a compact progress screen, catalog and view prewarming, cached assets and localization, and smoother single-frame rendering.
+* Strengthened restore-to-vanilla recovery for Custom Decals, Custom Balls, and Custom Boost Meters across repeated applies, removals, interrupted recovery, and Rocket League updates.
+* Made generated item swaps safer with staged output, rollback and cleanup on failure, and preserved saved mod application order.
+* Fixed UI clipping and alignment, native focus outlines, dropdown and hidden-scroll behavior, sidebar shifts, repaint tearing, and white or black flashes across themes and page changes.
+- Removed the legacy Launch without Easy Anti-Cheat option and the forced Epic launcher restart; all platforms now use supported EAC-enabled launch flows, and old -noeac settings are cleaned up.
+
+v1.3.2 - Updater Reliability Hotfix - July 20, 2026
+----------------------------------------
+* Fixed Rocket Swap updates failing with a filename or directory syntax error when the app launched the updater from an install path ending with a directory separator.
+
+v1.3.1 - Updater Reliability Hotfix - July 20, 2026
+----------------------------------------
+* Fixed the app updater failing on install paths ending with a directory separator by passing launch arguments safely and recovering malformed arguments from older builds.
+
+v1.3.0 - Customization & Interface Update - July 17, 2026
+----------------------------------------
++ Added Name Spoofing (Server-side) under the new Miscellaneous section, with a clear risk notice, launch-only activation, certificate approval, and automatic proxy/certificate cleanup.
++ Added English and French interface languages with a persistent language selector.
++ Added six persistent dark UI themes: Arctic Pulse, Violet Nebula, Cobalt Velocity, Emerald Circuit, Crimson Eclipse, and Graphite Shadow.
+* Improved progress dialogs for Titles and Fake Rank apply/restore operations, with safe cancellation before file changes begin.
+* Greatly expanded painted-item support across bodies, wheels, boosts, decals, goal explosions, trails, toppers, antennas, banners, and avatar borders.
+* Improved painted swaps with broader material, particle, and texture tinting, better visual detail, and safer restoration.
+* Improved title reliability across rotated profile saves and account slots, with better malformed-cache recovery and post-apply verification.
+* Reworked the main interface with cleaner navigation, consistent icons, polished controls, smoother asset loading, improved notifications, and many layout and theme fixes.
+* Improved Item Swapping controls and fixed dropdowns changing style or closing unexpectedly.
+* Improved Workshop Maps with redesigned filters and search controls plus numbered, website-style pagination.
+* Redesigned Title cards and fixed scrolling redraw and screen-tearing issues.
+* Consolidated launcher logs into the main Console and fixed Console layout and color issues when switching pages, themes, or languages.
+* Modernized the app foundation for better performance, security, startup speed, and long-term compatibility.
+- Removed the duplicate Console tab from the Launch page.
+
+v1.2.1 - Profile Save Sync Hotfix - July 10, 2026
+----------------------------------------
+* Fixed title apply failing for some users when a malformed BattleCars title cache triggered a short ASCII FString parser error.
+* Fixed painted body swaps such as Octane to Black Octane so paint-only body packages apply the selected paint correctly again.
+
+v1.2.0 - Visual Customization Update - July 9, 2026
+----------------------------------------
++ Added spawnable Titles for menu, inventory, and offline visualization only.
++ Added local visual Rank Spoofing for competitive playlist cards and rating display.
++ Added Rocket Swap branded in-game start screen/logo.
++ Added a startup integrity/resource sync for backend files, icons, workshop maps, title data, rank spoofing, dashboard resources, and intro assets.
++ Added a Workshop Maps search bar.
++ Added 7 new items and updated Rocket League keys/item data.
+* Reworked Swaps into Item Swapping with a cleaner two-panel "item you equip" / "item you see" flow with shared category and paint controls.
+* Reworked UPK swap generation with improved backend handling, paintable bodies, wheels, and paint tags.
+* Renamed and reorganized Categories into Equip Items, with cleaner sidebar navigation and section separation.
+* Bundled item icons inside the project and fixed category-aware icon matching.
+* Improved launch and exit safety so prepared modded files are staged on Rocket Swap launch and original files are restored on exit.
+* Improved Workshop Maps download handling, including maps larger than 256 MB.
+* Improved backend stability, resource extraction, caching, and generated file staging.
+- Removed obsolete Swaps page/navigation.
+
+v1.1.1 - Device migration and status hotfix - July 3, 2026
+----------------------------------------
++ Added a temporary Cloudflare device migration relink flow so affected users can authorize again after the v1.1.0 AppData folder move without manual one-by-one resets.
+* Improved local auth migration so Rocket Swap can recover legacy install IDs from old AppData auth folders and device backup files before creating a new install ID.
+* Updated the dashboard System Status card so RocketSwap shows checking, maintenance lockdown, update available, version check failure, game path, unsupported game, backup blocked, and ready states instead of always showing Ready.
+* Kept authorization-code sharing protection active by allowing migration relinks only after a fresh Discord authorization and normal role checks.
+
+v1.1.0 - Major workflow and UI update - July 3, 2026
+----------------------------------------
++ Added a full in-app Guide page with quick-start steps, safety notes, and buttons that jump directly to Settings, Import, Swaps, Launcher, Workshop Maps, Export, Remove Mods, and Console.
++ Added a dedicated Console page so launcher, import, swap, backup, restore, and error logs are easier to find.
++ Added Workshop Maps browsing, installing, and restore support, including cleaner success notifications.
++ Added swap-generation result dialogs: successful swaps can be activated right away, while failed swaps point users to the Console logs.
++ Added a SAVE SELECTION button in Categories with a small confirmation notification after saving.
+* Improved Remove Mods safety so active mods are restored to vanilla, verified, unchecked, removed from saved selection, and only then deleted.
+* Consolidated app storage into %APPDATA%\RocketSwapApp with automatic legacy folder migration and cleanup on launch.
+* Improved the changelog system so the Worker can read the GitHub changelog, use the changelog commit time, and serve the author avatar through the Worker.
+* Polished the main UI with cleaner embedded Launcher/Swaps pages, a Hide Menu action for Categories, rounded and centered toast notifications, better hidden-scroll behavior, * dashboard fullscreen/scroll repaint fixes.
+* Updated backend support files, bundled resources, and swap/item data used by Rocket Swap.
+- Removed profile bio editing and Cloudflare bio sync, making the profile window cleaner and smaller.
+
+v1.0.0 - Initial beta changelogs - June 30, 2026
+----------------------------------------
++ Core Rocket Swap mod manager for organizing and applying Rocket League mods.
++ Rocket Swap Launcher for preparing the active setup and launching Rocket League.
++ Automatic update support so users can stay on the latest release.
++ Discord authorization and profile flow for controlled app access.
++ Custom asset, texture, boost color, and boost audio tooling.
++ Modern standalone installer with a Rocket Swap themed UI.
