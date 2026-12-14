@@ -1,3 +1,17 @@
+v2.7.3 - RLBot, Decal Studio, Workshop Menu, Aerial Trainer & Game Update - December 14, 2026
+----------------------------------------
+* Updated RocketSwap for the December 14, 2026 Rocket League game update (build 261208) and fixed package header layout alignment across live lobby, menu, aerial trainer, wheel trim, and custom car patchers.
++ Added RLBot tab: play offline matches against community RLBot v5 AI bots directly from RocketSwap with real bot icons, drag-and-drop team setup, custom bot.toml and folder support, multi-variant *.bot.toml detection (such as Ripple v1.0 & v1.1), collapsible match mutators, on-demand SHA-256 verified RLBotServer download, and RLBot attribution.
++ Added Decal Studio: native Direct3D 11 3D car viewport, UV map, and split view with a tool rail, collapsible inspector, movable/scalable/rotatable/tinted/blendable PNG & JPG image layers with undo/redo, direct Save to Custom Decals or ZIP/PNG export, and expanded support for 212 of 219 cars.
++ Added In-Game Workshop Map Switcher & Downloader: pre-install multiple Workshop maps across Freeplay-supported Labs_*_P arenas, toggle a non-activating overlay in-game (F9 or LB + RB + Back) to switch and launch directly into Freeplay or search, download, and live-install BakkesPlugins maps.
++ Added Map Merge (Miscellaneous): play one arena's field inside another arena's surroundings (online matches included) via the Match Map pipeline, with arena preview pictures.
++ Added Aerial Trainer (Miscellaneous): in-Freeplay aerial orientation trainer with Octane, Fennec, or Dominus ghost cars, 256-ghost scoring/accuracy/combo tracking, suggested-input stick guide, optional hitbox outlines, and Easy/Medium/Hard difficulty (concept by TKO).
++ Added arena preview photos for Lobby, Match Map, and Map Merge in Miscellaneous, plus dedicated sidebar icons for RLBot, Fake Friends, and Decal Studio.
++ Added win/loss streak calculation (GET /api/streaks) and a live streak badge (3W / 2L) in the MMR overlay.
+* Improved Discord Rich Presence with active match MMR across all online playlists, configurable Client ID / invite URL, and handshake error diagnostics.
+* Fixed Epic Games Auto-detect for the newer launcher's default install folder and fixed Name Spoofing Auto-fill to read signed-in accounts from the new Epic Games Launcher (com.epicgames.eglv2).
+* Fixed stale Wheel Trim recovery sessions over stock TAGame.upk blocking launch, and pointed in-app issue reporting links to RocketSwapDev/RocketSwap.
+
 v2.7.2 - Special Titles & Friends List Fix - December 1, 2026
 ----------------------------------------
 + Brought back special in-game titles for supporters and staff (Developer, Discord Admin, QA Tester, Senior/Tier 2/Tier 1 Support, VIP/Elite/Supporter). Everyone sees verified special titles automatically from a signed roster without signing in; role holders can optionally link Discord on the Donate page (Sync Discord role) to display their title.
