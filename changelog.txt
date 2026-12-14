@@ -1,4 +1,4 @@
-v2.7.3 - RLBot, Decal Studio, Workshop Menu, Aerial Trainer & Game Update - December 14, 2026
+v2.8.0 - RLBot, Decal Studio, Workshop Menu, Aerial Trainer & Game Update - December 14, 2026
 ----------------------------------------
 * Updated RocketSwap for the December 14, 2026 Rocket League game update (build 261208) and fixed package header layout alignment across live lobby, menu, aerial trainer, wheel trim, and custom car patchers.
 + Added RLBot tab: play offline matches against community RLBot v5 AI bots directly from RocketSwap with real bot icons, drag-and-drop team setup, custom bot.toml and folder support, multi-variant *.bot.toml detection (such as Ripple v1.0 & v1.1), collapsible match mutators, on-demand SHA-256 verified RLBotServer download, and RLBot attribution.
