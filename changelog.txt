@@ -1,3 +1,27 @@
+v2.8.4 - Painted Default Items, Multi-Playlist Rank Spoofing, Season 25 Menu/Logo & Recovery Fixes - December 20, 2026
+----------------------------------------
+* Fixed spawned painted default items (such as Black Standard boost and painted OEM wheels) losing their paint after goals/respawns in online matches.
+* Fixed Rank Spoofing only applying the last saved playlist: reworked the Rank Spoofing page to manage all 8 playlists together with per-playlist Save/Update, Reset, Apply to all, and Restore all.
+* Fixed Native Profile Pictures blocking launch when Rank Spoofing is also enabled.
+* Fixed menu ticker text and start-screen logo after the Season 25 Rocket League update (GFxShell_SF.update62.upk and S25 MainMenuLogo detection).
+* Fixed stale recovery blocks after Rocket League updates across NativeAvatar / RankSpoofing reward-layer, NativeMatchMap (all 116 verified stock arenas), BodySwapStore, Custom Decals No Decal, and MENU_Main_p.upk.
+* Expanded Heroic Games Launcher detection on Windows (Program Files, Program Files (x86), and heroic:// registry protocol handler).
+* Clarified the shared painted donor swap error (RS-I05 instead of generic RS-E01) and included underlying restore-error details in RS-L04 diagnostic reports.
+
+v2.8.3 - Holiday '26 Event Banner, Launch Popup & Official Role Icons - December 18, 2026
+----------------------------------------
++ Added the persistent Christmas-themed Holiday '26 Event top banner (active Dec 18, 2026 - Jan 5, 2027) that opens the full event modal when clicked.
++ Added the automatic Holiday '26 Roles & Reindeer Wheel launch popup (shown once per user during the event window with a 10-second countdown before closing, full event & spin tier details, and a direct Donate button to rocketswap.dev/donate).
++ Added all 12 official Holiday '26 role icons next to every Holiday '26 role in the event popup, top banner, and Donate page.
+
+v2.8.2 - Holiday '26 Roles & Titles, Car Colors Recovery, Textures, Tracker & Controller Fixes - December 18, 2026
+----------------------------------------
++ Added the 12 limited-time Holiday '26 Discord roles (Santa's Helper '26, Head Toymaker '26, Holiday Hero '26, and the 9 Reindeer '26 Wheel roles: Dasher, Dancer, Prancer, Vixen, Donner, Cupid, Comet, Blitzen, Rudolph) to the Donate page with two-tone color swatches and selectable in-game RocketSwap special titles, plus multi-row wrapping for synced title pills.
+* Fixed Car Colors recovery blocking launches after recent Rocket League updates by recognizing the latest stock TAGame.upk hashes (including December 17, 2026).
+* Fixed Custom Textures failing when cloning material instance exports (MIC) without a native quality-resource tail.
+* Fixed Overlays not detecting DualShock 4 v1 USB controllers by correcting the Sony USB product ID (0x05C4).
+* Fixed Tracker in-flight rank lookups sharing a single mutable JSON object across concurrent callers.
+
 v2.8.1 - AlphaConsole Textures, Workshop Rework, Map Merge & Update Fixes - December 18, 2026
 ----------------------------------------
 + Added AlphaConsole Textures browser inside Custom Textures: browse, search, sort, preview, and 1-click download & apply 598 community decals, balls, and boost meters from alphaconsole.io, with creator attribution, improved ball pack JSON image detection, and a fix for RS-R02 launch errors after applying custom decals.
