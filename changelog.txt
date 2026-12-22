@@ -1,3 +1,14 @@
+v2.8.5 - Christmas Branding, Special Titles Tab, New Roles, Season 25 Start Logo & Performance Fixes - December 21, 2026
+----------------------------------------
++ Added opt-in Christmas Branding (Dec 1 - Jan 5, auto-reverts Jan 6): one-time 10-second launch choice popup (No, thanks / Intro branding only / Intro branding + Lobby), 1-click toggle pill in the festive top bar, year-round selector in Settings -> Theme, festive app logos, taskbar/tray icon, Christmas Snow background, snowy Rocket League start-screen logo, and Utopia Coliseum (Snowy) lobby with zero extra launch time (locks Miscellaneous lobby picker while active, with a 1-click unlock button).
++ Moved Discord Role Sync and special in-game titles into a dedicated Titles -> Special titles tab with live glowing title preview, owned-role highlighting, and a full Staff & Contributors / Supporter / Holiday '26 showcase (plus an Open Special titles shortcut card on Donate).
++ Added RS COMMUNITY MANAGER (#44002D / #FF86D5) and RS CORE CONTRIBUTOR (#4CB81E / #00996B) special Discord role titles.
+* Fixed the Season 25 Rocket League start-screen logo still showing Season 25 by rebuilding intro_logo_patcher.exe during release packaging.
+* Sped up Rocket League launch preparation with C-level hashlib.file_digest SHA-256 verification, a single reused I/O thread pool in native_underglow.py, parallel Core.upk/Engine.upk hashing, skipping redundant pre-install hashes when file size/mtime is unchanged, and 8 cold car-body rebuild workers.
+* Fixed Rank Spoofing stale backups (GFX_PlayMenuV4_SF.upk.orig refreshes per clean session and cleans up after restore) and fixed restore all clearing Season Reward fields.
+* Fixed Titles Proxy recognizing current config.psynet.gg managed root certificates during cleanup, aligned StartTitleProxy startup timeout (45s) with the loopback TLS check, and removed a duplicate CleanupStale call on startup.
+* Fixed Launch Recovery guarding missing backup files before hashing in reward-layer recovery, Input Overlay left/right Shift/Ctrl/Alt detection, Fake Friends skipping /settings and non-friends JSON objects, and Tracker directory-boundary validation, split multi-byte UTF-8 packet framing, and a Process handle leak.
+
 v2.8.4 - Painted Default Items, Multi-Playlist Rank Spoofing, Season 25 Menu/Logo & Recovery Fixes - December 20, 2026
 ----------------------------------------
 * Fixed spawned painted default items (such as Black Standard boost and painted OEM wheels) losing their paint after goals/respawns in online matches.
