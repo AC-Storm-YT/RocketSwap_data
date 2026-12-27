@@ -1,3 +1,30 @@
+v2.9.0 - Crates, New Year Branding, Fake Credits & Drops, Graphics Presets, Uninstaller & Launch Fixes - December 26, 2026
+----------------------------------------
++ Added a Crates page and a one-time popup for the free crates on rocketswap.dev/crates, with free keys every day and special event crates. Titles you win there have their own Titles -> Crates titles tab, can be equipped in Rocket League, and all other RocketSwap users will see them.
++ Added opt-in New Year Branding (Dec 26 - Jan 2, auto-reverts Jan 3): New Year 2027 app logo, taskbar icon and Rocket League start screen, with or without the Forbidden Temple lobby (Day, Night, or Real time, which follows your clock). Choose it from the popup, the top banner or Settings -> Appearance.
++ Added a Forbidden Temple New Year banner (Dec 26 - Jan 2) with lanterns, fireworks and a countdown to your local midnight. The Holiday '26 event stays one click away, and its own banner is back from Jan 3 to Jan 5.
++ Added Fake Credits (experimental, Miscellaneous -> Fake Credits): Credits and Tournament Credits that only you can see, to buy from the Item Shop and Tournament Cups on your own PC. Real purchases are blocked while it is on. We recommend using it on an account with no real credits.
++ Added Fake Drops (Miscellaneous -> Fake Drops): spawn up to 100 drops from all 6 tiers and open them in-game. Only you can see them.
++ Added Settings -> Performance: 4 graphics presets (Potato, Competitive, Balanced, Ultra), 13 individual graphics settings, automatic backup and restore, and a timed before/after FPS comparison.
++ Added Search features in the title bar (Ctrl+K) to jump to any page, plugin or settings tab, plus a search box and categories in Miscellaneous.
++ Added custom app fonts: pick any .ttf or .otf file in Settings -> Appearance.
++ Added a standalone Uninstall.exe, also opened by the Uninstall button in Settings: remove only the app, or the app and all its data.
++ Added Copy error, Repair and Discord buttons to error notifications. When a launch fails, RocketSwap comes to the front and shows the last launch error.
+* Improved Repair (Settings -> General): it checks and fixes 7 things step by step and names the file or program causing the problem.
+* Improved RocketSwap Setup: choose your install folder or drive, and see when RocketSwap is already installed with Launch and Update / Reinstall buttons.
+* Improved titles shown to other RocketSwap users: up to 5,000 players at once instead of 256, and new titles appear without an app update. A title someone just turned on can take up to 3 minutes to show for other players.
+* Christmas Branding now runs from Dec 1 to Dec 25 and hands over to New Year Branding on Dec 26.
+* Updated the Holiday '26 window, banner and Donate page with the current event rewards, and fixed the window being cut off when the app is small.
+* Sped up launch preparation by skipping 183 car body files when Wheel Camber is off. To adjust Wheel Camber live, turn it on before launching.
+* Decal Studio now saves to the decal you picked instead of always using No Decal, and no longer swaps red and blue. Save older decals again to correct their colors.
+* Fixed RocketSwap closing before its window opened when its folder name has non-English letters, such as an accented, Cyrillic or Japanese Windows user name.
+* Fixed game files blocking every launch (RS-R02). An unsupported lobby menu file, or an unreadable game file with Credits on, now skips only those features with a notice (RS-P05).
+* Fixed Name Spoofing and Fake Friends timing out while Windows was still asking to approve the certificate, with clearer errors (RS-H12, RS-H13).
+* Fixed Custom Textures failing every time with "Private No Decal files already exist", losing the backup of a changed car when switching between Epic and Steam, and hanging on a stuck texture conversion.
+* Fixed Season Rewards failing when their backup folder was missing, Input Overlay slowly using up Windows handles, and the installation check asking to reinstall for no reason (RS-D06).
+* Clearer error messages when Windows blocks the save folder (RS-S09), when an item can't be added while the game is open (RS-I02), and when an antivirus blocks the connection (RS-H11).
+* Security: the local certificate for Name Spoofing and Fake Friends now only works for Epic's websites and is replaced every 90 days. Windows may ask you to approve the new one. The Tracker and the local item connection now refuse requests from websites open in your browser.
+
 v2.8.5 - Christmas Branding, Special Titles Tab, New Roles, Season 25 Start Logo & Performance Fixes - December 21, 2026
 ----------------------------------------
 + Added opt-in Christmas Branding (Dec 1 - Jan 5, auto-reverts Jan 6): one-time 10-second launch choice popup (No, thanks / Intro branding only / Intro branding + Lobby), 1-click toggle pill in the festive top bar, year-round selector in Settings -> Theme, festive app logos, taskbar/tray icon, Christmas Snow background, snowy Rocket League start-screen logo, and Utopia Coliseum (Snowy) lobby with zero extra launch time (locks Miscellaneous lobby picker while active, with a 1-click unlock button).
